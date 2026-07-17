@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Practice - Units 1 & 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDF8F0;
+    --cream-2:#FBF1E4;
+    --coral:#FF7A5C;
+    --coral-dark:#E85D3F;
+    --teal:#2A9D8F;
+    --teal-dark:#1F7A70;
+    --ink:#3A3226;
+    --ink-soft:#6B6155;
+    --ok:#2A9D8F;
+    --bad:#E76F51;
+    --card-border:#EDE0CC;
+    --shadow: 0 4px 14px rgba(180,140,90,0.15);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    padding-bottom:60px;
+  }
+  header{
+    background:linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+    color:white;
+    padding:36px 20px 30px;
+    text-align:center;
+    border-bottom:6px solid var(--teal);
+  }
+  header h1{
+    font-family:'Fredoka',sans-serif;
+    font-size:2.2rem;
+    margin:0 0 6px;
+  }
+  header p{
+    margin:0;
+    opacity:0.95;
+    font-size:1rem;
+  }
+  .badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.22);
+    border-radius:20px;
+    padding:4px 14px;
+    font-size:0.85rem;
+    margin-top:10px;
+  }
+  main{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 16px;
+  }
+  .section{
+    background:white;
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    margin-top:28px;
+    padding:24px 22px;
+  }
+  .section-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;height:34px;
+    background:var(--teal);
+    color:white;
+    border-radius:50%;
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    margin-right:10px;
+    flex-shrink:0;
+  }
+  .section-title{
+    display:flex;
+    align-items:center;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.4rem;
+    color:var(--coral-dark);
+    margin-bottom:4px;
+  }
+  .section-sub{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin:0 0 18px 44px;
+  }
+  .instructions{
+    background:var(--cream-2);
+    border-left:4px solid var(--teal);
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin-bottom:18px;
+    color:var(--ink-soft);
+  }
+  button.check-btn{
+    background:var(--teal);
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:24px;
+    font-family:'Fredoka',sans-serif;
+    font-size:0.95rem;
+    cursor:pointer;
+    margin-top:14px;
+    transition:background 0.2s, transform 0.1s;
+  }
+  button.check-btn:hover{background:var(--teal-dark); transform:translateY(-1px);}
+  .feedback{
+    margin-top:12px;
+    font-weight:600;
+    font-size:0.95rem;
+    padding:8px 12px;
+    border-radius:8px;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.good{background:#E4F5F1; color:var(--teal-dark);}
+  .feedback.bad{background:#FCE9E4; color:var(--bad);}
+  input[type=text]{
+    font-family:'Inter',sans-serif;
+    font-size:0.95rem;
+    padding:6px 10px;
+    border:2px solid var(--card-border);
+    border-radius:8px;
+    background:var(--cream-2);
+    width:140px;
+  }
+  input[type=text].correct{border-color:var(--ok); background:#E4F5F1;}
+  input[type=text].incorrect{border-color:var(--bad); background:#FCE9E4;}
+  select{
+    font-family:'Inter',sans-serif;
+    font-size:0.9rem;
+    padding:6px 10px;
+    border:2px solid var(--card-border);
+    border-radius:8px;
+    background:var(--cream-2);
+  }
+  .mc-option{
+    display:block;
+    background:var(--cream-2);
+    border:2px solid var(--card-border);
+    border-radius:10px;
+    padding:9px 14px;
+    margin:6px 0;
+    cursor:pointer;
+    transition:all 0.15s;
+  }
+  .mc-option:hover{border-color:var(--teal);}
+  .mc-option.selected{border-color:var(--coral); background:#FFF0EB;}
+  .mc-option.correct-answer{border-color:var(--ok); background:#E4F5F1;}
+  .mc-option.wrong-answer{border-color:var(--bad); background:#FCE9E4;}
+  .q-block{margin-bottom:20px;}
+  .q-num{font-weight:600; color:var(--coral-dark); margin-right:6px;}
+  #progressBar{
+    position:sticky; top:0; z-index:50;
+    background:var(--cream);
+    padding:10px 16px;
+    border-bottom:2px solid var(--card-border);
+    text-align:center;
+    font-family:'Fredoka',sans-serif;
+    color:var(--ink);
+  }
+  #progressFill{
+    height:8px; background:var(--card-border); border-radius:4px; margin-top:6px; overflow:hidden;
+  }
+  #progressFillInner{
+    height:100%; width:0%; background:linear-gradient(90deg,var(--coral),var(--teal)); transition:width 0.4s;
+  }
+  .drag-zone{
+    display:flex; flex-wrap:wrap; gap:10px; min-height:44px;
+    background:var(--cream-2); border:2px dashed var(--card-border); border-radius:10px; padding:10px;
+    margin-bottom:10px;
+  }
+  .drag-item{
+    background:white; border:2px solid var(--teal); color:var(--teal-dark);
+    padding:8px 14px; border-radius:20px; cursor:grab; font-weight:600; font-size:0.9rem;
+    user-select:none;
+  }
+  .drag-item.dragging{opacity:0.4;}
+  .drop-target{
+    border:2px dashed var(--card-border); border-radius:10px; min-height:50px;
+    padding:8px; background:var(--cream-2); margin-bottom:8px;
+  }
+  .drop-target.over{border-color:var(--coral); background:#FFF0EB;}
+  .drop-label{font-size:0.85rem; color:var(--ink-soft); margin-bottom:4px; font-weight:600;}
+  .sound-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
+  @media(max-width:700px){.sound-cols{grid-template-columns:1fr;}}
+  .col-title{font-family:'Fredoka',sans-serif; text-align:center; color:var(--coral-dark); margin-bottom:6px;}
+  .final-score{
+    text-align:center; font-family:'Fredoka',sans-serif; font-size:1.6rem; color:var(--teal-dark);
+    background:white; border:2px solid var(--teal); border-radius:18px; padding:26px; margin-top:30px;
+  }
+  .order-word{
+    background:white; border:2px solid var(--coral); color:var(--coral-dark);
+    padding:7px 13px; border-radius:16px; cursor:grab; font-weight:600; font-size:0.9rem;
+    user-select:none;
+  }
+  .word-bank{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+  .sentence-line{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; color:var(--ink-soft); font-size:0.9rem;
+  }
+  .voicemail-box{
+    background:var(--cream-2); border-radius:12px; padding:16px; line-height:2.1; font-size:0.98rem;
+  }
+</style>
+</head>
+<body>
+
+<div id="progressBar">
+  Tu progreso: <span id="progressText">0 / 0</span>
+  <div id="progressFill"><div id="progressFillInner"></div></div>
+</div>
+
+<header>
+  <h1>📚 English Practice</h1>
+  <p>Unit 6: Family · Unit 1: People</p>
+  <span class="badge">Nivel A2</span>
+</header>
+
+<main id="mainContent">
+
+<div style="text-align:center; margin:8px 0 8px;">
+  <span style="font-family:'Fredoka',sans-serif; font-size:1.1rem; color:var(--coral-dark); background:#FFF0EB; padding:8px 22px; border-radius:20px; border:2px solid var(--coral);">👨‍👩‍👧‍👦 Unit 6: Family</span>
+</div>
+
+<!-- ACTIVITY 1: VOCABULARY - drag words into sentences -->
+<section class="section" id="act1">
+  <div class="section-title"><span class="section-num">1</span>Family Vocabulary</div>
+  <p class="section-sub">Arrastrá cada palabra al espacio correcto</p>
+  <div class="instructions">Arrastrá las palabras del banco a la oración correcta. Cada palabra se usa una sola vez.</div>
+  <div class="word-bank" id="bank1">
+    <div class="drag-item" draggable="true" data-word="grandmother">grandmother</div>
+    <div class="drag-item" draggable="true" data-word="uncle">uncle</div>
+    <div class="drag-item" draggable="true" data-word="cousin">cousin</div>
+    <div class="drag-item" draggable="true" data-word="nephew">nephew</div>
+    <div class="drag-item" draggable="true" data-word="stepfather">stepfather</div>
+    <div class="drag-item" draggable="true" data-word="siblings">siblings</div>
+  </div>
+  <div class="q-block">
+    <p>1. My mother's mother is my <span class="drop-target inline-drop" data-answer="grandmother" style="display:inline-block;min-width:120px;"></span>.</p>
+    <p>2. My father's brother is my <span class="drop-target inline-drop" data-answer="uncle" style="display:inline-block;min-width:120px;"></span>.</p>
+    <p>3. My aunt's son is my <span class="drop-target inline-drop" data-answer="cousin" style="display:inline-block;min-width:120px;"></span>.</p>
+    <p>4. My sister's son is my <span class="drop-target inline-drop" data-answer="nephew" style="display:inline-block;min-width:120px;"></span>.</p>
+    <p>5. My mother's new husband (not my real father) is my <span class="drop-target inline-drop" data-answer="stepfather" style="display:inline-block;min-width:120px;"></span>.</p>
+    <p>6. My brothers and sisters together are my <span class="drop-target inline-drop" data-answer="siblings" style="display:inline-block;min-width:120px;"></span>.</p>
+  </div>
+  <button class="check-btn" onclick="checkAct1()">Comprobar</button>
+  <div class="feedback" id="fb1"></div>
+</section>
+
+<!-- ACTIVITY 2: VOICEMAIL FILL IN -->
+<section class="section" id="act8">
+  <div class="section-title"><span class="section-num">2</span>Leaving a Voicemail Message</div>
+  <p class="section-sub">Completá el mensaje de voz con el banco de palabras</p>
+  <div class="instructions">Arrastrá cada expresión al espacio correcto para completar el mensaje de voz.</div>
+  <div class="word-bank" id="bank8">
+    <div class="drag-item" draggable="true" data-word="this is">this is</div>
+    <div class="drag-item" draggable="true" data-word="I'm calling about">I'm calling about</div>
+    <div class="drag-item" draggable="true" data-word="Can you call me back">Can you call me back</div>
+    <div class="drag-item" draggable="true" data-word="Leave a message">Leave a message</div>
+  </div>
+  <div class="voicemail-box">
+    "Hi, <span class="drop-target inline-drop" data-answer="this is" style="display:inline-block;min-width:90px;"></span> Lucía. <span class="drop-target inline-drop" data-answer="I'm calling about" style="display:inline-block;min-width:150px;"></span> our family trip next weekend. <span class="drop-target inline-drop" data-answer="Can you call me back" style="display:inline-block;min-width:170px;"></span> tonight? Thanks, bye!"
+    <br><br>
+    Voicemail greeting: "Sorry, I can't answer right now. <span class="drop-target inline-drop" data-answer="Leave a message" style="display:inline-block;min-width:130px;"></span> after the tone."
+  </div>
+  <button class="check-btn" onclick="checkAct8()">Comprobar</button>
+  <div class="feedback" id="fb8"></div>
+</section>
+
+<!-- UNIT DIVIDER -->
+<div style="text-align:center; margin:36px 0 8px;">
+  <span style="font-family:'Fredoka',sans-serif; font-size:1.1rem; color:var(--teal-dark); background:var(--cream-2); padding:8px 22px; border-radius:20px; border:2px solid var(--teal);">🌍 Unit 1: People</span>
+</div>
+
+<!-- ACTIVITY 3: COUNTRIES AND NATIONALITIES - drag fill blank -->
+<section class="section" id="act9">
+  <div class="section-title"><span class="section-num">3</span>Countries and Nationalities</div>
+  <p class="section-sub">Arrastrá cada nacionalidad al espacio correcto</p>
+  <div class="instructions">Arrastrá las palabras del banco a la oración correcta. Cada palabra se usa una sola vez.</div>
+  <div class="word-bank" id="bank9">
+    <div class="drag-item" draggable="true" data-word="Brazilian">Brazilian</div>
+    <div class="drag-item" draggable="true" data-word="Japanese">Japanese</div>
+    <div class="drag-item" draggable="true" data-word="Mexican">Mexican</div>
+    <div class="drag-item" draggable="true" data-word="French">French</div>
+    <div class="drag-item" draggable="true" data-word="Egyptian">Egyptian</div>
+    <div class="drag-item" draggable="true" data-word="Canadian">Canadian</div>
+  </div>
+  <div class="q-block">
+    <p>1. She's from Brazil. She's <span class="drop-target inline-drop" data-answer="Brazilian" style="display:inline-block;min-width:110px;"></span>.</p>
+    <p>2. He's from Japan. He's <span class="drop-target inline-drop" data-answer="Japanese" style="display:inline-block;min-width:110px;"></span>.</p>
+    <p>3. They're from Mexico. They're <span class="drop-target inline-drop" data-answer="Mexican" style="display:inline-block;min-width:110px;"></span>.</p>
+    <p>4. I'm from France. I'm <span class="drop-target inline-drop" data-answer="French" style="display:inline-block;min-width:110px;"></span>.</p>
+    <p>5. We're from Egypt. We're <span class="drop-target inline-drop" data-answer="Egyptian" style="display:inline-block;min-width:110px;"></span>.</p>
+    <p>6. He's from Canada. He's <span class="drop-target inline-drop" data-answer="Canadian" style="display:inline-block;min-width:110px;"></span>.</p>
+  </div>
+  <button class="check-btn" onclick="checkAct9()">Comprobar</button>
+  <div class="feedback" id="fb9"></div>
+</section>
+
+<!-- ACTIVITY 4: BE AFFIRMATIVE/NEGATIVE - multiple choice -->
+<section class="section" id="act10">
+  <div class="section-title"><span class="section-num">4</span><em>Be</em>: Affirmative and Negative</div>
+  <p class="section-sub">Elegí la opción correcta</p>
+  <div id="act10Questions"></div>
+  <button class="check-btn" onclick="checkAct10()">Comprobar</button>
+  <div class="feedback" id="fb10"></div>
+</section>
+
+<!-- ACTIVITY 5: ADJECTIVES - opposites drag matching -->
+<section class="section" id="act11">
+  <div class="section-title"><span class="section-num">5</span>Adjectives: Opposites</div>
+  <p class="section-sub">Arrastrá el opuesto correcto junto a cada adjetivo</p>
+  <div class="instructions">Arrastrá cada adjetivo del banco hasta su opuesto.</div>
+  <div class="word-bank" id="bank11">
+    <div class="drag-item" draggable="true" data-word="young">young</div>
+    <div class="drag-item" draggable="true" data-word="short">short</div>
+    <div class="drag-item" draggable="true" data-word="quiet">quiet</div>
+    <div class="drag-item" draggable="true" data-word="unfriendly">unfriendly</div>
+    <div class="drag-item" draggable="true" data-word="boring">boring</div>
+    <div class="drag-item" draggable="true" data-word="serious">serious</div>
+  </div>
+  <div id="act11Pairs"></div>
+  <button class="check-btn" onclick="checkAct11()">Comprobar</button>
+  <div class="feedback" id="fb11"></div>
+</section>
+
+<!-- ACTIVITY 6: ORDER THE QUESTION -->
+<section class="section" id="act12">
+  <div class="section-title"><span class="section-num">6</span>Order the Question</div>
+  <p class="section-sub">Arrastrá las palabras para ordenar la pregunta</p>
+  <div id="act12Items"></div>
+  <button class="check-btn" onclick="checkAct12()">Comprobar</button>
+  <div class="feedback" id="fb12"></div>
+</section>
+
+<!-- ACTIVITY 7: REWRITE AFFIRMATIVE TO NEGATIVE -->
+<section class="section" id="act13">
+  <div class="section-title"><span class="section-num">7</span>Rewrite: Affirmative → Negative</div>
+  <p class="section-sub">Reescribí cada oración en forma negativa</p>
+  <div id="act13Questions"></div>
+  <button class="check-btn" onclick="checkAct13()">Comprobar</button>
+  <div class="feedback" id="fb13"></div>
+</section>
+
+</main>
+
+<div class="final-score" id="finalScore" style="display:none;">
+  🎉 Puntaje final: <span id="finalScoreText"></span>
+</div>
+
+<script>
+/* ============== GLOBAL PROGRESS ============== */
+const sectionScores = {1:null,8:null,9:null,10:null,11:null,12:null,13:null};
+function updateProgress(){
+  const done = Object.values(sectionScores).filter(v=>v!==null).length;
+  document.getElementById('progressText').textContent = done + ' / 7 actividades';
+  document.getElementById('progressFillInner').style.width = (done/7*100)+'%';
+  if(done===7){
+    const totalPct = Object.values(sectionScores).reduce((a,b)=>a+b,0)/7;
+    document.getElementById('finalScore').style.display='block';
+    document.getElementById('finalScoreText').textContent = Math.round(totalPct)+'%';
+  }
+}
+
+/* ============== DRAG AND DROP HELPERS ============== */
+function setupDraggable(item){
+  item.addEventListener('dragstart', e=>{
+    e.dataTransfer.setData('text/plain', item.dataset.word);
+    e.dataTransfer.setData('source-id', item.id || '');
+    item.classList.add('dragging');
+    window._draggedEl = item;
+  });
+  item.addEventListener('dragend', ()=> item.classList.remove('dragging'));
+}
+function setupDropTarget(zone, onDropCallback){
+  zone.addEventListener('dragover', e=>{ e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', ()=> zone.classList.remove('over'));
+  zone.addEventListener('drop', e=>{
+    e.preventDefault();
+    zone.classList.remove('over');
+    const word = e.dataTransfer.getData('text/plain');
+    onDropCallback(zone, word, window._draggedEl);
+  });
+}
+
+/* ============== ACTIVITY 1: vocab inline drop ============== */
+document.querySelectorAll('#bank1 .drag-item').forEach(setupDraggable);
+document.querySelectorAll('#act1 .inline-drop').forEach(zone=>{
+  setupDropTarget(zone, (z, word, draggedEl)=>{
+    z.textContent = word;
+    z.dataset.filled = word;
+    if(draggedEl) draggedEl.style.display='none';
+  });
+});
+function checkAct1(){
+  let correct=0, total=0;
+  document.querySelectorAll('#act1 .inline-drop').forEach(z=>{
+    total++;
+    const ok = z.dataset.filled === z.dataset.answer;
+    z.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
+    z.style.background = ok ? '#E4F5F1' : '#FCE9E4';
+    if(ok) correct++;
+  });
+  showFeedback('fb1', correct, total);
+  sectionScores[1] = Math.round(correct/total*100);
+  updateProgress();
+}
+
+/* ============== ACTIVITY 2 (id act8): voicemail drag fill ============== */
+document.querySelectorAll('#bank8 .drag-item').forEach(setupDraggable);
+document.querySelectorAll('#act8 .inline-drop').forEach(zone=>{
+  setupDropTarget(zone, (z, word, draggedEl)=>{
+    z.textContent = word;
+    z.dataset.filled = word;
+    if(draggedEl) draggedEl.style.display='none';
+  });
+});
+function checkAct8(){
+  let correct=0, total=0;
+  document.querySelectorAll('#act8 .inline-drop').forEach(z=>{
+    total++;
+    const ok = z.dataset.filled === z.dataset.answer;
+    z.style.borderColor = ok?'var(--ok)':'var(--bad)';
+    z.style.background = ok?'#E4F5F1':'#FCE9E4';
+    if(ok) correct++;
+  });
+  showFeedback('fb8', correct, total);
+  sectionScores[8] = Math.round(correct/total*100);
+  updateProgress();
+}
+
+/* ============== ACTIVITY 3 (id act9): countries/nationalities drag fill ============== */
+document.querySelectorAll('#bank9 .drag-item').forEach(setupDraggable);
+document.querySelectorAll('#act9 .inline-drop').forEach(zone=>{
+  setupDropTarget(zone, (z, word, draggedEl)=>{
+    z.textContent = word;
+    z.dataset.filled = word;
+    if(draggedEl) draggedEl.style.display='none';
+  });
+});
+function checkAct9(){
+  let correct=0, total=0;
+  document.querySelectorAll('#act9 .inline-drop').forEach(z=>{
+    total++;
+    const ok = z.dataset.filled === z.dataset.answer;
+    z.style.borderColor = ok?'var(--ok)':'var(--bad)';
+    z.style.background = ok?'#E4F5F1':'#FCE9E4';
+    if(ok) correct++;
+  });
+  showFeedback('fb9', correct, total);
+  sectionScores[9] = Math.round(correct/total*100);
+  updateProgress();
+}
+
+/* ============== ACTIVITY 4 (id act10): be affirmative/negative MC ============== */
+const act10Data = [
+  {sentence:"She ___ a doctor. She's a teacher.", answer:"isn't"},
+  {sentence:"They ___ from Canada. They're Canadian.", answer:"are"},
+  {sentence:"I ___ 15 years old.", answer:"am"},
+  {sentence:"We ___ tired. We're fine.", answer:"aren't"},
+  {sentence:"He ___ my classmate.", answer:"is"},
+];
+function buildAct10(){
+  const wrap = document.getElementById('act10Questions');
+  const optionsMap = {"isn't":["isn't","aren't"], "are":["are","is"], "am":["am","is"], "aren't":["aren't","isn't"], "is":["is","are"]};
+  act10Data.forEach((q,i)=>{
+    const shuffled = [...optionsMap[q.answer]].sort(()=>Math.random()-0.5);
+    let optsHtml = shuffled.map(o=>`<div class="mc-option" data-value="${o}" onclick="selectMC(this,'act10q${i}')">${o}</div>`).join('');
+    wrap.innerHTML += `<div class="q-block" data-answer="${q.answer}" id="act10q${i}">
+      <p><span class="q-num">${i+1}.</span> ${q.sentence}</p>
+      ${optsHtml}
+    </div>`;
+  });
+}
+function selectMC(el, groupId){
+  document.querySelectorAll('#'+groupId+' .mc-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function checkAct10(){
+  let correct=0;
+  act10Data.forEach((q,i)=>{
+    const block = document.getElementById('act10q'+i);
+    const sel = block.querySelector('.mc-option.selected');
+    block.querySelectorAll('.mc-option').forEach(o=>{
+      if(o.dataset.value===q.answer) o.classList.add('correct-answer');
+      else if(o===sel) o.classList.add('wrong-answer');
+    });
+    if(sel && sel.dataset.value===q.answer) correct++;
+  });
+  showFeedback('fb10', correct, act10Data.length);
+  sectionScores[10] = Math.round(correct/act10Data.length*100);
+  updateProgress();
+}
+
+/* ============== ACTIVITY 5 (id act11): adjective opposites drag matching ============== */
+const act11Data = [
+  {word:"old", answer:"young"},
+  {word:"tall", answer:"short"},
+  {word:"talkative", answer:"quiet"},
+  {word:"friendly", answer:"unfriendly"},
+  {word:"interesting", answer:"boring"},
+  {word:"funny", answer:"serious"},
+];
+function buildAct11(){
+  const wrap = document.getElementById('act11Pairs');
+  act11Data.forEach((p,i)=>{
+    wrap.innerHTML += `<div class="drop-target" data-answer="${p.answer}" id="act11z${i}" style="display:flex;align-items:center;gap:10px;">
+      <strong style="width:100px;">${p.word}</strong> →
+    </div>`;
+  });
+}
+function setupAct11Drops(){
+  document.querySelectorAll('#bank11 .drag-item').forEach(setupDraggable);
+  act11Data.forEach((p,i)=>{
+    const zone = document.getElementById('act11z'+i);
+    setupDropTarget(zone, (z, word, draggedEl)=>{
+      z.dataset.filled = word;
+      const old = z.querySelector('.drag-item');
+      if(old) old.remove();
+      if(draggedEl){
+        draggedEl.draggable=false;
+        z.appendChild(draggedEl);
+      }
+    });
+  });
+}
+function checkAct11(){
+  let correct=0;
+  act11Data.forEach((p,i)=>{
+    const zone = document.getElementById('act11z'+i);
+    const ok = zone.dataset.filled === p.answer;
+    zone.style.borderColor = ok?'var(--ok)':'var(--bad)';
+    zone.style.background = ok?'#E4F5F1':'#FCE9E4';
+    if(ok) correct++;
+  });
+  showFeedback('fb11', correct, act11Data.length);
+  sectionScores[11] = Math.round(correct/act11Data.length*100);
+  updateProgress();
+}
+
+/* ============== ACTIVITY 6 (id act12): order the question (drag reorder) ============== */
+const act12Data = [
+  ["Where","are","you","from","?"],
+  ["What","is","your","name","?"],
+  ["Is","she","a","student","?"],
+  ["Are","they","friendly","?"],
+];
+function buildAct12(){
+  const wrap = document.getElementById('act12Items');
+  act12Data.forEach((words,i)=>{
+    const shuffled = [...words].sort(()=>Math.random()-0.5);
+    let html = `<div class="q-block"><span class="q-num">${i+1}.</span>
+      <div class="drag-zone" id="act12z${i}" data-correct='${JSON.stringify(words)}'>`;
+    shuffled.forEach((w,j)=>{
+      html += `<div class="order-word" draggable="true" data-word="${w}" id="act12_${i}_${j}">${w}</div>`;
+    });
+    html += `</div></div>`;
+    wrap.innerHTML += html;
+  });
+}
+function setupAct12Drag(){
+  document.querySelectorAll('#act12Items .order-word').forEach(item=>{
+    item.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', item.id);
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', ()=> item.classList.remove('dragging'));
+  });
+  document.querySelectorAll('#act12Items .drag-zone').forEach(zone=>{
+    zone.addEventListener('dragover', e=>{
+      e.preventDefault();
+      const afterEl = getDragAfterElement(zone, e.clientX);
+      const dragging = document.querySelector('.order-word.dragging');
+      if(!dragging) return;
+      if(afterEl==null) zone.appendChild(dragging);
+      else zone.insertBefore(dragging, afterEl);
+    });
+  });
+}
+function getDragAfterElement(container, x){
+  const els = [...container.querySelectorAll('.order-word:not(.dragging)')];
+  return els.reduce((closest, child)=>{
+    const box = child.getBoundingClientRect();
+    const offset = x - box.left - box.width/2;
+    if(offset < 0 && offset > closest.offset){
+      return {offset, element: child};
+    } else return closest;
+  }, {offset: -Infinity}).element;
+}
+function checkAct12(){
+  let correct=0;
+  act12Data.forEach((words,i)=>{
+    const zone = document.getElementById('act12z'+i);
+    const current = [...zone.querySelectorAll('.order-word')].map(el=>el.dataset.word);
+    const ok = JSON.stringify(current)===JSON.stringify(words);
+    zone.style.borderColor = ok?'var(--ok)':'var(--bad)';
+    if(ok) correct++;
+  });
+  showFeedback('fb12', correct, act12Data.length);
+  sectionScores[12] = Math.round(correct/act12Data.length*100);
+  updateProgress();
+}
+
+/* ============== ACTIVITY 7 (id act13): rewrite affirmative to negative ============== */
+const act13Data = [
+  {present:"She is Brazilian.", answer:"she isn't brazilian."},
+  {present:"They are from Japan.", answer:"they aren't from japan."},
+  {present:"He is a student.", answer:"he isn't a student."},
+  {present:"We are tired.", answer:"we aren't tired."},
+];
+function buildAct13(){
+  const wrap = document.getElementById('act13Questions');
+  act13Data.forEach((q,i)=>{
+    wrap.innerHTML += `<div class="q-block">
+      <p><span class="q-num">${i+1}.</span> ${q.present}</p>
+      <input type="text" id="act13i${i}" style="width:100%;max-width:420px;" placeholder="Escribí la oración en negativo..." autocomplete="off">
+    </div>`;
+  });
+}
+function checkAct13(){
+  let correct=0;
+  act13Data.forEach((q,i)=>{
+    const inp = document.getElementById('act13i'+i);
+    const norm = inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+    const ok = norm === q.answer;
+    inp.classList.remove('correct','incorrect');
+    inp.classList.add(ok?'correct':'incorrect');
+    if(ok) correct++;
+  });
+  showFeedback('fb13', correct, act13Data.length);
+  sectionScores[13] = Math.round(correct/act13Data.length*100);
+  updateProgress();
+}
+
+/* ============== SHARED FEEDBACK ============== */
+function showFeedback(id, correct, total){
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  const pct = Math.round(correct/total*100);
+  if(pct===100){
+    el.classList.remove('bad'); el.classList.add('good');
+    el.textContent = `¡Excelente! ${correct}/${total} correctas (${pct}%) 🎉`;
+  } else if(pct>=60){
+    el.classList.remove('bad'); el.classList.add('good');
+    el.textContent = `¡Bien! ${correct}/${total} correctas (${pct}%). Revisá las marcadas en rojo.`;
+  } else {
+    el.classList.remove('good'); el.classList.add('bad');
+    el.textContent = `${correct}/${total} correctas (${pct}%). Volvé a intentarlo.`;
+  }
+}
+
+/* ============== INIT ============== */
+buildAct10();
+buildAct11(); setupAct11Drops();
+buildAct12(); setupAct12Drag();
+buildAct13();
+</script>
+
+</body>
+</html>
